@@ -1,0 +1,19 @@
+﻿@model Nop.Plugin.ABGSistem.Models.ViewModels.Tag.TagClaimModel
+@{
+    Layout = "_ColumnsOne";
+    ViewBag.Title = "Etiket Sahiplenildi";
+}
+@if (Model.Success)
+{
+
+    <h2>Etiket başarıyla sahiplenildi</h2> <p><strong>Token:</strong> @Model.Token</p> @if (Model.Tag != null)
+    {
+         <p><strong>Durum:</strong> @Model.Tag.StatusHumanized</p> <p><strong>Aktivasyon:</strong> @Model.Tag.ActivatedOnStr</p>
+    } <a href="/" class="btn btn-primary">Anasayfa</a>
+}
+else
+{
+    <h2>İşlem başarısız</h2>
+    <p>@Model.Message</p>
+    <a href="/" class="btn btn-secondary">Anasayfa</a>
+}

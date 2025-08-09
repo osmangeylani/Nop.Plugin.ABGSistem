@@ -1,0 +1,10 @@
+﻿@model Nop.Plugin.ABGSistem.Domain.Entities.VehicleTag
+@{
+    Layout = "_ColumnsOne";
+    ViewBag.Title = "Etiket Size Ait";
+}
+
+<h2>Bu etikete zaten sahipsiniz</h2> <p><strong>Token:</strong> @Model.PublicToken</p> @if (!string.IsNullOrEmpty(Model.Title))
+{
+     <p><strong>Başlık:</strong> @Model.Title</p>
+} <a href="/" class="btn btn-secondary">Anasayfa</a>

@@ -1,0 +1,14 @@
+{
+  "Group": "ABG",
+  "FriendlyName": "ABG Sistem - Araç Bakım Geçmişi",
+  "SystemName": "Nop.Plugin.ABGSistem",
+  "Version": "1.0.0",
+  "SupportedVersions": [ "4.80" ],
+  "Author": "Starkboss Teknoloji",
+  "DisplayOrder": 1,
+  "FileName": "Nop.Plugin.ABGSistem.dll",
+  "Description": "Araç bakım geçmişi, servis kayıtları, kampanya ve hatırlatmalar.",
+  "LimitedToStores": [],
+  "DependsOnSystemNames": [],
+  "PluginType": "Misc"
+}

@@ -1,0 +1,56 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>net9.0</TargetFramework>
+		<Company>Starkboss Teknoloji</Company>
+		<Authors>Sen</Authors>
+		<OutputPath>$(SolutionDir)\Presentation\Nop.Web\Plugins\ABGSistem</OutputPath>
+		<OutDir>$(OutputPath)</OutDir>
+		<CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+		<ImplicitUsings>enable</ImplicitUsings>
+	</PropertyGroup>
+	<ItemGroup>
+		<!-- Build sonrası Content olarak kopyalanacak dosyaları önce None listesinden çıkart -->
+		<None Remove="plugin.json" />
+		<None Remove="Views\Tag\ClaimTag.cshtml" />
+		<None Remove="Views\Tag\ClaimSuccess.cshtml" />
+		<None Remove="Views\Tag\TagAlreadyClaimed.cshtml" />
+		<None Remove="Views\Tag\TagNotFound.cshtml" />
+		<None Remove="Views\Tag\TagOwned.cshtml" />
+		<None Remove="Views\_ViewImports.cshtml" />
+	</ItemGroup>
+	<ItemGroup>
+		<Content Include="plugin.json">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+		<Content Include="Views\_ViewImports.cshtml">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+
+		<Content Include="Views\Tag\ClaimTag.cshtml">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+		<Content Include="Views\Tag\ClaimSuccess.cshtml">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+		<Content Include="Views\Tag\TagAlreadyClaimed.cshtml">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+		<Content Include="Views\Tag\TagNotFound.cshtml">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+		<Content Include="Views\Tag\TagOwned.cshtml">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+	</ItemGroup>
+	<ItemGroup>
+		<!-- Resmî plugin örneklerinde genelde sadece Nop.Web.Framework referansı verilir -->
+		<ProjectReference Include="$(SolutionDir)\Presentation\Nop.Web.Framework\Nop.Web.Framework.csproj" />
+		<ProjectReference Include="..\..\Libraries\Nop.Core\Nop.Core.csproj" />
+		<ProjectReference Include="..\..\Libraries\Nop.Data\Nop.Data.csproj" />
+		<ProjectReference Include="..\..\Libraries\Nop.Services\Nop.Services.csproj" />
+		<ClearPluginAssemblies Include="$(SolutionDir)\Build\ClearPluginAssemblies.proj" />
+	</ItemGroup>
+	<Target Name="NopTarget" AfterTargets="Build">
+		<MSBuild Projects="@(ClearPluginAssemblies)" Properties="PluginPath=$(OutDir)" Targets="NopClear" />
+	</Target>
+</Project>
